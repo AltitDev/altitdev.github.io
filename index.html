@@ -447,6 +447,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
   }
 }
 
+#waitlist{margin:32px auto 0;max-width:540px}
+.policies{padding-block:32px}.policies details{padding:18px 0;border-top:1px solid currentColor}.policies summary{cursor:pointer;font-weight:600}.policies p{max-width:74ch;margin:14px 0;line-height:1.65}
+.note-small a{text-decoration:underline}.vote:disabled{cursor:wait}
 </style>
 </head>
 <body>
@@ -478,18 +481,21 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
       <div class="container">
         <div class="section-head">
           <div class="section-index eyebrow"><b>01</b> / Products</div>
-          <div><h2>Focused tools.<br>Less busywork.</h2><p class="section-intro">We're preparing a collection of focused software products and services designed to make everyday workflows simpler. Check back soon to discover what's next.</p></div>
+          <div><h2>Focused tools.<br>Less busywork.</h2><p class="section-intro">We're preparing a collection of focused software products and services designed to make everyday workflows simpler. Join the list for a launch email.</p></div>
         </div>
         <div class="services-coming-soon" aria-label="Services coming soon">
           <div class="services-coming-top mono"><span>PRODUCTS &amp; SERVICES</span><span>001 / IN PREPARATION</span></div>
           <div class="services-coming-main">
             <div class="services-coming-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <div class="services-coming-copy"><h3>Services coming soon.</h3><p>We're working on what's next. Check back soon.</p></div>
+            <div class="services-coming-copy"><h3>Services coming soon.</h3><p>Vote below to help us decide what to build first.</p></div>
             <span class="services-coming-index mono" aria-hidden="true">ALTIT / 001</span>
           </div>
-          <div class="services-coming-bottom mono"><span>FOCUSED SOFTWARE. REAL WORKFLOW PROBLEMS.</span><span>MORE SOON <span aria-hidden="true">↗</span></span></div>
+          <div class="services-coming-bottom mono"><span>FOCUSED SOFTWARE. REAL WORKFLOW PROBLEMS.</span><span>IN DISCOVERY</span></div>
         </div>
-      </div>
+<form id="waitlist" method="post">
+<label class="field"><span>Get an email when our first tool launches</span><input name="email" required type="email" maxlength="200" autocomplete="email" placeholder="you@company.com"></label>
+<button class="button button-dark" type="submit">Join the waitlist ↗</button>
+<p class="form-message" id="launch-status" role="status"></p><input hidden tabindex="-1" name="website" autocomplete="off"><p class="note-small">Stored privately in Supabase. For help or removal, email <a href="mailto:sahil@altit.dev">sahil@altit.dev</a>.</p></form></div>
     </section>
 
     <section class="section" id="issues">
@@ -500,37 +506,37 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
         </div>
         <div class="issues" id="issue-list">
           <article class="issue" data-issue="pdf">
-            <button class="vote" aria-label="Vote for document parsing" aria-pressed="false"><span aria-hidden="true">↑</span><strong>42</strong></button>
+            <button class="vote" disabled aria-label="Vote for document parsing" aria-pressed="false"><span aria-hidden="true">↑</span><strong>–</strong></button>
             <div><h3>Messy document parsing</h3><p>Turning unformatted client PDFs into structured data without manual cleanup.</p></div>
-            <span class="status">Researching</span><span class="issue-id">ISSUE / 001</span>
+            <span class="status">Proposed</span><span class="issue-id">ISSUE / 001</span>
           </article>
           <article class="issue" data-issue="secrets">
-            <button class="vote" aria-label="Vote for commit metadata audits" aria-pressed="false"><span aria-hidden="true">↑</span><strong>19</strong></button>
+            <button class="vote" disabled aria-label="Vote for commit metadata audits" aria-pressed="false"><span aria-hidden="true">↑</span><strong>–</strong></button>
             <div><h3>Public commit hygiene</h3><p>Spotting potentially sensitive strings in commit history before they become a bigger problem.</p></div>
-            <span class="status">Validating</span><span class="issue-id">ISSUE / 002</span>
+            <span class="status">Proposed</span><span class="issue-id">ISSUE / 002</span>
           </article>
           <article class="issue" data-issue="certs">
-            <button class="vote" aria-label="Vote for certificate expiry alerts" aria-pressed="false"><span aria-hidden="true">↑</span><strong>8</strong></button>
+            <button class="vote" disabled aria-label="Vote for certificate expiry alerts" aria-pressed="false"><span aria-hidden="true">↑</span><strong>–</strong></button>
             <div><h3>Certificate expiry tracking</h3><p>Keeping track of certificate and token expiry dates without scattered reminders.</p></div>
-            <span class="status">Captured</span><span class="issue-id">ISSUE / 003</span>
+            <span class="status">Proposed</span><span class="issue-id">ISSUE / 003</span>
           </article>
         </div>
-        <p class="note-small">Illustrative discovery entries for this preview—not verified votes, customer research, or live issue-tracker data. Voting is a local demo interaction.</p>
+<p class="note-small" aria-live="polite" id="vote-notice">Loading votes…</p>
       </div>
     </section>
 
     <section class="section" id="log">
       <div class="container">
         <div class="section-head">
-          <div class="section-index eyebrow"><b>04</b> / Build in public</div>
+          <div class="section-index eyebrow"><b>03</b> / Build in public</div>
           <div><h2>Show the work.</h2><p class="section-intro">A simple record of decisions, experiments, and progress. We aim to share what we're learning—not just what we've shipped.</p></div>
         </div>
         <div class="log-list">
-          <div class="log-row"><time datetime="2026-10-22">2026.10.22</time><span class="log-tag">Setup</span><p>Professional email infrastructure connected for company communications.</p></div>
-          <div class="log-row"><time datetime="2026-10-18">2026.10.18</time><span class="log-tag">Infra</span><p>Domain routing and DNS security configuration documented.</p></div>
+<div class="log-row"><time datetime="2026-12-17">2026.12.17</time><span class="log-tag">Discovery</span><p>Opened private feedback and launch signups. Replaced sample counts with shared votes.</p></div>
+          <div class="log-row"><time datetime="2026-10-22">2026.10.22</time><span class="log-tag">Setup</span><p>Built the first version of the studio homepage.</p></div>
+          <div class="log-row"><time datetime="2026-10-17">2026.10.17</time><span class="log-tag">Infra</span><p>Configured www.altit.dev for the studio website.</p></div>
           <div class="log-row"><time>IN PROGRESS</time><span class="log-tag">Discovery</span><p>Mapping recurring workflow friction before selecting the first product to validate.</p></div>
         </div>
-        <p class="note-small">Preview content based on the current planning notes; verify dates and operational details before publishing as a public changelog.</p>
       </div>
     </section>
 
@@ -540,9 +546,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
         <div class="manifesto-copy"><p>Useful software doesn't need to make a big entrance. It needs to remove a real obstacle, work reliably, and give people time back.</p><p>We start narrow, validate with real people, and build only when the problem is worth solving.</p><span class="mono">LESS FRICTION. MORE USEFUL WORK. / ALTIT</span></div>
       </div>
     </section>
-  </main>
+<section class="container policies">
+<details id="privacy"><summary>Privacy</summary><p>Altit uses Supabase to store messages, optional contact details and launch signups. Sahil reviews feedback privately and may reply. Launch emails are for people who join the list. You can request removal or unsubscribe at sahil@altit.dev.</p>
+<p>Your browser stores a theme and random voting ID. We use the ID to count and undo votes. Public totals exclude names and email addresses. We count page loads by day. For rate limits, the database temporarily stores a hash derived from the network address. Hosting providers may keep request logs. Old demo ideas stay in your browser unless you send them yourself.</p></details>
+<details><summary>Terms of use</summary><p>These topics are ideas under consideration. Votes and signups do not guarantee a product or release date. Submit only information you can share. Please avoid confidential data, spam and automated voting. Sharing an idea gives Altit permission to review it and follow up.</p></details></section>
   <footer class="footer"><div class="container">
-    <div class="footer-main"><div class="footer-brand"><span class="wordmark">ALTIT</span><span>Precision operational tools</span></div><div class="footer-links"><a href="#manifesto">Principles</a><a href="mailto:contact@altit.dev">Contact</a><a href="#top">Back to top ↑</a></div></div>
+    <div class="footer-main"><div class="footer-brand"><span class="wordmark">ALTIT</span><span>Precision operational tools</span></div><div class="footer-links"><a href="#manifesto">Principles</a><a href="mailto:sahil@altit.dev">Contact</a><a href="#top">Back to top ↑</a></div></div>
     <div class="footer-meta"><span>© 2026 ALTIT. ALL RIGHTS RESERVED.</span><span>BUILT WITH INTENTION / ALTIT.DEV</span></div>
   </div></footer>
 </div>
@@ -550,26 +559,28 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
   <div class="modal">
     <div class="modal-head"><div><div class="eyebrow">ALTIT / CONTACT</div><h2 id="contact-modal-title">Get in touch.</h2></div><button class="close" aria-label="Close contact form" data-close-contact>×</button></div>
     <p class="section-intro">Have a question or something you’d like to discuss? Send us a note.</p>
-    <form id="contact-form">
+    <form id="contact-form" method="post">
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="100" placeholder="Name"></label>
       <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@company.com"></label>
       <label class="field"><span>Message</span><textarea name="message" required maxlength="3000" placeholder="How can we help?"></textarea></label>
-      <button class="button button-dark" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+      <button class="button button-dark" type="submit">Send message <span aria-hidden="true">↗</span></button>
       <p class="form-message" id="contact-message" aria-live="polite"></p>
-    </form>
+    <input hidden tabindex="-1" name="website" autocomplete="off"><p class="note-small">Stored privately in Supabase. For help or removal, email <a href="mailto:sahil@altit.dev">sahil@altit.dev</a>.</p></form>
   </div>
 </div>
 <div class="modal-backdrop" id="idea-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
     <div class="modal-head"><div><div class="eyebrow">Altit / intake</div><h2 id="modal-title">Where's the friction?</h2></div><button class="close" aria-label="Close dialog" data-close-modal>×</button></div>
-    <p class="section-intro">Describe a repetitive task that wastes time. This demo keeps your submission in this preview only; it does not send or store it.</p>
-    <form id="idea-form">
+<p class="section-intro">Describe a repetitive task. Your submission goes privately to Sahil. Leave out confidential details.</p>
+    <form id="idea-form" method="post">
       <label class="field"><span>Workflow or task</span><input name="title" required maxlength="100" placeholder="e.g. Preparing weekly client reports"></label>
       <label class="field"><span>What's frustrating about it?</span><textarea name="detail" required maxlength="1000" placeholder="What takes too long, repeats often, or breaks unexpectedly?"></textarea></label>
-      <label class="field"><span>Work email (optional)</span><input type="email" name="email" placeholder="you@company.com"></label>
-      <button class="button button-dark" type="submit">Review submission <span aria-hidden="true">↗</span></button>
+<label class="field"><span>How often?</span><input name="frequency" maxlength="60" placeholder="e.g. Every Friday"></label>
+<label class="field"><span>Time lost each time</span><input name="time" maxlength="60" placeholder="e.g. 45 minutes"></label>      <label class="field"><span>Work email (optional)</span><input type="email" name="email" placeholder="you@company.com"></label>
+
+      <button class="button button-dark" type="submit">Submit privately <span aria-hidden="true">↗</span></button>
       <p class="form-message" id="form-message" aria-live="polite"></p>
-    </form>
+    <input hidden tabindex="-1" name="website" autocomplete="off"><p class="note-small">Stored privately in Supabase. For help or removal, email <a href="mailto:sahil@altit.dev">sahil@altit.dev</a>.</p></form>
     <div class="submission-tools"><button class="button" id="export-submissions" type="button">Export saved ideas ↓</button><button class="button" id="view-submissions" type="button" aria-expanded="false">View saved ideas</button></div>
     <div id="saved-submissions" hidden aria-live="polite"></div>
   </div>
@@ -686,19 +697,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
   contactClosers.forEach(el => el.addEventListener('click', closeContactModal));
   contactModal.addEventListener('click', e => { if (e.target === contactModal) closeContactModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && contactModal.classList.contains('open')) closeContactModal(); });
-  contactForm.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    const data = new FormData(contactForm);
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const body = String(data.get('message') || '').trim();
-    const subject = encodeURIComponent('Message from ' + name + ' — Altit website');
-    const content = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + body);
-    document.getElementById('contact-message').textContent = 'Your email app should open with the message prepared. Review it and send when ready.';
-    window.location.href = 'mailto:contact@altit.dev?subject=' + subject + '&body=' + content;
-  });
-
   openers.forEach(el => el.addEventListener('click', openModal));
   productIdeaButtons.forEach(btn => btn.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -720,26 +718,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
   closers.forEach(el => el.addEventListener('click', closeModal));
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
-
-  const defaults = { pdf: 42, secrets: 19, certs: 8 };
-  const storedVotes = readStore('altit-votes', {});
-  document.querySelectorAll('.issue').forEach(issue => {
-    const id = issue.dataset.issue;
-    const btn = issue.querySelector('.vote');
-    const count = btn.querySelector('strong');
-    const state = storedVotes[id] || { count: defaults[id] || Number(count.textContent), voted: false };
-    count.textContent = String(state.count);
-    btn.setAttribute('aria-pressed', String(!!state.voted));
-    btn.addEventListener('click', () => {
-      const pressed = btn.getAttribute('aria-pressed') === 'true';
-      const nextCount = Math.max(0, Number(count.textContent) + (pressed ? -1 : 1));
-      count.textContent = String(nextCount);
-      btn.setAttribute('aria-pressed', String(!pressed));
-      const allVotes = readStore('altit-votes', {});
-      allVotes[id] = { count: nextCount, voted: !pressed };
-      writeStore('altit-votes', allVotes);
-    });
-  });
 
   function getSubmissions() { return readStore('altit-submissions', []); }
   function renderSubmissions() {
@@ -775,29 +753,73 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
     URL.revokeObjectURL(url);
     message.textContent = items.length ? 'Saved ideas exported as JSON.' : 'There are no saved ideas to export yet.';
   });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const items = getSubmissions();
-    const item = {
-      title: String(data.get('title') || '').trim(),
-      detail: String(data.get('detail') || '').trim(),
-      email: String(data.get('email') || '').trim(),
-      createdAt: new Date().toISOString()
-    };
-    items.push(item);
-    if (!writeStore('altit-submissions', items)) {
-      message.textContent = 'This browser blocked local storage. Your idea was not saved; please export or copy it before closing.';
-      return;
+  const endpoint = 'https://rrjnkalhyqtyyvjqitqi.supabase.co/rest/v1/rpc/discovery';
+  const apikey = 'sb_publishable_DDW-wLEh_4ORsDtj_pumZA_sw6ZUl9p';
+  async function request(op, data) {
+    const res = await fetch(endpoint, {
+      method:'POST', headers:{apikey,'Content-Type':'application/json'},
+      body: JSON.stringify({op,data}), signal:AbortSignal.timeout(15000)
+    });
+    if (!res.ok) throw Error('offline');
+    const result = await res.json();
+    if (result.error) throw Error(result.error);
+    return result;
+  }
+  const legacy = getSubmissions();
+  document.querySelector('.submission-tools').hidden = !legacy.length;
+  if (!legacy.length) document.querySelector('.submission-tools').style.display='none';
+  function bindForm(el,op,msg) {
+    const send = el.querySelector('[type=submit]');
+    el.addEventListener('input',()=>msg.textContent='');
+    el.addEventListener('submit', async event=>{
+      event.preventDefault();
+      if(send.disabled) return;
+      const data=Object.fromEntries(new FormData(el));
+      if(op==='contact'){data.title=data.name; data.detail=data.message;}
+      if(op==='idea') data.detail += '\nFrequency: '+data.frequency+'\nTime lost: '+data.time;
+      if(op!=='waitlist' && (!data.title.trim() || !(op==='idea'?el.elements.detail.value:data.message).trim())){
+        msg.textContent='Please fill out the required fields.'; return;
+      }
+      send.disabled=true;
+      msg.textContent='Sending…';
+      try {
+        const r=await request(op,data);
+        if(!r.ok) throw Error();
+        el.reset();
+        msg.textContent=op==='waitlist'?'You’re on the launch list.':'Thank you. Altit received your message.';
+      } catch(err) {
+        msg.textContent=err.message==='limit'?'Too many requests. Try again in an hour.':err.message==='invalid'?'Check your details and try again.':'Delivery unconfirmed. Please email sahil@altit.dev.';
+      } finally {send.disabled=false;}
+    });
+  }
+  bindForm(contactForm,'contact',document.getElementById('contact-message'));
+  bindForm(form,'idea',message);
+  bindForm(document.querySelector('#waitlist'),'waitlist',document.querySelector('#launch-status'));
+  const voter=readStore('altit-id',null)||crypto.randomUUID();
+  const persistent=writeStore('altit-id',voter);
+  const topics=[...document.querySelectorAll('.issue[data-issue]')];
+  const notice=document.querySelector('#vote-notice');
+  async function refresh(op,change={}) {
+    topics.forEach(row=>row.querySelector('.vote').disabled=true);
+    try {
+      const results=await request(op,{voter,...change});
+      for(const row of topics) {
+        const item=results[row.dataset.issue];
+        const button=row.querySelector('.vote');
+        button.querySelector('strong').textContent=item?.count??0;
+        button.setAttribute('aria-pressed',String(!!item?.active));
+        button.disabled=!persistent;
+      }
+      notice.textContent=persistent?'One vote per browser for each topic. Select again to undo.':'Enable local storage to vote.';
+    } catch {
+      notice.textContent='Votes unavailable. Reload to check the latest totals.';
     }
-    message.textContent = 'Idea saved in this browser. It has not been sent to Altit or shared with anyone.';
-    form.reset();
-    viewSubmissions.setAttribute('aria-expanded', 'true');
-    viewSubmissions.textContent = 'Hide saved ideas';
-    renderSubmissions();
-  });
-
+  }
+  for(const row of topics){
+    const button=row.querySelector('.vote');
+    button.addEventListener('click',()=>refresh('vote',{title:row.dataset.issue,active:button.getAttribute('aria-pressed')!=='true'}));
+  }
+  refresh('view');
 
   // Progressive reveal as sections enter the viewport; content remains visible if unsupported.
   const motionTargets = document.querySelectorAll('.section-head, .issues, .lab-grid, .product-grid, .log-list, .manifesto-grid, .footer-main');
@@ -818,3 +840,4 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
 </script>
 </body>
 </html>
+

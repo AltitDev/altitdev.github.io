@@ -14,3 +14,9 @@
 - Added privacy and usage notes and updated the public build log.
 - Kept the existing mobile navigation, themes and export option for ideas saved in the original browser demo.
 - Verified submissions, vote reversal and repeated signup handling.
+
+## 2026-12-20 • Website checks and product pages
+
+- Added automated checks for page structure, links, sitemap entries and script syntax.
+- Added mobile and desktop tests that exercise menus, theme switching, private forms and voting with simulated responses.
+- Added a product page generator that skips unapproved entries. No products were published.

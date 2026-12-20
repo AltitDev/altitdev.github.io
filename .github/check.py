@@ -55,7 +55,11 @@ for p in root.rglob("*"):
         continue
     reader=html.HTMLParser(encoding="utf-8",collect_ids=False)
     doc=html.document_fromstring(p.read_bytes(),parser=reader)
-    check(not reader.error_log and doc.get("lang") and doc.xpath("//title/text()"),"HTML structure "+p.name)
+    # Older libxml2 versions report valid HTML5 elements as unknown.
+    problems=[e for e in reader.error_log if e.type_name not in {"HTML_UNKNOWN_TAG","DTD_ID_REDEFINED"}]
+    if problems:
+        sys.exit(f"FAIL: {p.name} line {problems[0].line} {problems[0].type_name}")
+    check(doc.get("lang") and doc.xpath("//title/text()") and doc.xpath("//main//h1"),"HTML structure "+p.name)
     ids=doc.xpath("//*[@id]/@id")
     check(len(ids)==len(set(ids)),"duplicate ID in "+p.name)
     for s in doc.xpath("//script[not(@src)]"):

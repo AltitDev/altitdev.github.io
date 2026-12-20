@@ -52,7 +52,13 @@ def run(browser, width):
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     for name, fields in forms.items():
         if name != "waitlist":
-            page.locator(".contact-nav" if name == "contact" else ".nav-cta").click()
+            header = ".nav-actions"
+            if width < 600:
+                header = "#mobile-nav-panel"
+                if menu.get_attribute("aria-expanded") != "true":
+                    menu.click()
+            opener = "[data-open-contact]" if name == "contact" else "[data-open-modal]"
+            page.locator(header + " " + opener).click()
         form = page.locator("#waitlist" if name == "waitlist" else "#"+name+"-form")
         for field, value in fields.items():
             form.locator('[name="'+field+'"]').fill(value)
